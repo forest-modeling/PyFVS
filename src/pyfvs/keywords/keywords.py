@@ -21,8 +21,6 @@ import warnings
 from ._fields import *
 from . import eventmonitor
 
-from six import with_metaclass
-
 CHARS = string.ascii_lowercase + string.digits
 
 # initiate logging as prepared by fvs._utils
@@ -68,9 +66,7 @@ class KeywordMetaClass(type):
 
         return new_inst
 
-# NOTE: Python 3 introduced the metaclass keyword argument
-# TODO: Revert back to create an equivalent for Python 2.6+
-class KeywordBase(with_metaclass(KeywordMetaClass, object)):
+class KeywordBase(metaclass=KeywordMetaClass):
     """
     Base class of an FVS keyword represented as a list of 7 fields
 
